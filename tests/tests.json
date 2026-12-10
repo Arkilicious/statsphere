@@ -1,71 +1,7 @@
 [
-  {
-    "name": "Subscribe to departmental updates with consent",
-    "sanity": true,
-    "viewport": "desktop",
-    "covers": [
-      "newsletter form validation",
-      "explicit consent",
-      "newsletter API persistence",
-      "success feedback"
-    ],
-    "description": "Verifies a valid visitor subscription is accepted and produces a visible confirmation.",
-    "steps": [
-      "Open the public homepage and scroll to the newsletter section",
-      "Enter a valid email address",
-      "Select the consent checkbox",
-      "Submit the subscription form"
-    ],
-    "expected": "A success confirmation appears and the form resets after the subscription is saved."
-  },
-  {
-    "name": "Reject invalid newsletter submissions",
-    "viewport": "mobile",
-    "covers": [
-      "invalid email validation",
-      "consent guardrail",
-      "mobile newsletter form"
-    ],
-    "description": "Verifies invalid email addresses and missing consent cannot create a subscription.",
-    "steps": [
-      "Open the homepage on a mobile viewport and scroll to the newsletter section",
-      "Enter an invalid email address and submit",
-      "Enter a valid email address without selecting consent and submit"
-    ],
-    "expected": "The form displays validation feedback and does not show a subscription success message."
-  },
-  {
-    "name": "Navigate the responsive public website",
-    "viewport": "mobile",
-    "covers": [
-      "mobile navigation toggle",
-      "anchor navigation",
-      "responsive public homepage"
-    ],
-    "description": "Verifies the mobile navigation opens, navigates to a section and closes after selection.",
-    "steps": [
-      "Open the homepage on a mobile viewport",
-      "Open the navigation menu",
-      "Select Research"
-    ],
-    "expected": "The research section is brought into view and the mobile navigation closes."
-  },
-  {
-    "name": "Navigate public academic and community sections",
-    "viewport": "desktop",
-    "covers": [
-      "department information sections",
-      "research topic discovery",
-      "community navigation",
-      "alumni section"
-    ],
-    "description": "Verifies the main public information sections are reachable from the homepage.",
-    "steps": [
-      "Select Department from the main navigation",
-      "Navigate to Research",
-      "Navigate to Community",
-      "Navigate to Alumni"
-    ],
-    "expected": "Each selected section is reachable and the page remains navigable without authentication."
-  }
+ {"name":"Navigate the redesigned departmental website","sanity":true,"viewport":"desktop","covers":["multi-page navigation","department route","academics route","research route","people route"],"description":"Verifies primary navigation opens distinct departmental pages instead of a long single-page homepage.","steps":["Open the homepage","Select Department","Return home and select Academics","Open Research and People from navigation"],"expected":"Each selection loads its own page with a page-specific heading and shared navigation."},
+ {"name":"Explore resource and community pages","viewport":"desktop","covers":["digital library route","student union route","alumni route","statistical lab route","career centre route"],"description":"Verifies resource and community destinations are separately reachable.","steps":["Open Digital Library","Open Student Union","Open Alumni Network","Open Statistical Lab","Open Career Centre"],"expected":"Each destination loads a distinct page with its own introductory content."},
+ {"name":"Use mobile navigation","viewport":"mobile","covers":["responsive layout","mobile navigation toggle","mobile page navigation"],"description":"Verifies the responsive menu opens and navigates to a separate page on mobile.","steps":["Open homepage on mobile","Open navigation menu","Select Research"],"expected":"Research page loads, menu closes and layout remains usable."},
+ {"name":"Protect personal dashboard from anonymous visitors","viewport":"desktop","covers":["authentication startup restoration","protected dashboard route","anonymous access redirect"],"description":"Verifies visitors without a session are redirected before personal dashboard data is shown.","steps":["Open dashboard route while signed out"],"expected":"Visitor is redirected to secure sign in and sees no personal or academic data."},
+ {"name":"Validate profile onboarding","viewport":"mobile","covers":["profile onboarding","required identity validation","pending affiliation verification","role self-assignment prevention"],"description":"Verifies onboarding requires identity details and submits affiliation for review instead of granting privileges.","steps":["Sign in and open profile setup","Choose Student and leave matriculation number empty","Submit the form"],"expected":"The form requests a matriculation number and does not create a verified student role."}
 ]

@@ -1,49 +1,10 @@
-import { router, json, error, db } from '@appdeploy/sdk';
-
-type NewsletterPayload = {
-  email?: unknown;
-  name?: unknown;
-  consent?: unknown;
-};
-
-export const handler = router({
-  'GET /api/_healthcheck': [
-    async () => json({ status: 'ok', service: 'statsphere-api' }),
-  ],
-  'POST /api/newsletter': [
-    async ({ body }) => {
-      const payload = (body ?? {}) as NewsletterPayload;
-      const email =
-        typeof payload.email === 'string'
-          ? payload.email.trim().toLowerCase()
-          : '';
-      const name =
-        typeof payload.name === 'string'
-          ? payload.name.trim().slice(0, 100)
-          : '';
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return error('A valid email address is required.', 400);
-      }
-      if (payload.consent !== true) {
-        return error('Consent is required before subscribing.', 400);
-      }
-
-      const [id] = await db.add('newsletter_subscribers', [
-        {
-          email,
-          name,
-          consent: true,
-          source: 'public_homepage',
-          createdAt: new Date().toISOString(),
-        },
-      ]);
-
-      if (!id) {
-        return error('Subscription could not be saved. Please try again.', 503);
-      }
-
-      return json({ subscribed: true, id });
-    },
-  ],
+import {router,json,error,db,requireAuth,ai} from '@appdeploy/sdk';
+type ProfileInput={displayName?:unknown;requestedRole?:unknown;identifier?:unknown;programme?:unknown;level?:unknown};
+const allowedRequests=['student','lecturer','staff','alumni','student_union'];
+export const handler=router({
+ 'GET /api/_healthcheck':[async()=>json({status:'ok',service:'statsphere-api'})],
+ 'POST /api/newsletter':[async({body})=>{const payload=(body??{}) as {email?:unknown;name?:unknown;consent?:unknown};const email=typeof payload.email==='string'?payload.email.trim().toLowerCase():'';const name=typeof payload.name==='string'?payload.name.trim().slice(0,100):'';if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return error('A valid email address is required.',400);if(payload.consent!==true)return error('Consent is required before subscribing.',400);const[id]=await db.add('newsletter_subscribers',[{email,name,consent:true,source:'public_homepage',createdAt:new Date().toISOString()}]);if(!id)return error('Subscription could not be saved. Please try again.',503);return json({subscribed:true,id});}],
+ 'GET /api/profile':[requireAuth(),async({user})=>{const[profile]=await db.get<Record<string,unknown>>('user_profiles',[user!.userId],{consistent:true});return json({profile});}],
+ 'POST /api/profile':[requireAuth(),async({body,user})=>{const input=(body??{}) as ProfileInput;const displayName=typeof input.displayName==='string'?input.displayName.trim().slice(0,120):'';const requestedRole=typeof input.requestedRole==='string'?input.requestedRole:'';const identifier=typeof input.identifier==='string'?input.identifier.trim().slice(0,80):'';const programme=typeof input.programme==='string'?input.programme.trim().slice(0,120):'';const level=typeof input.level==='string'?input.level.trim().slice(0,30):'';if(!displayName)return error('Your full name is required.',400);if(!allowedRequests.includes(requestedRole))return error('Choose a valid departmental affiliation.',400);if(requestedRole==='student'&&!identifier)return error('A matriculation number is required for student verification.',400);const profile={id:user!.userId,userId:user!.userId,displayName,requestedRole,identifier,programme,level,status:'pending_review',updatedAt:new Date().toISOString()};await db.tx.update('user_profiles',[{id:user!.userId,record:profile}]);return json({saved:true,profile});}],
+ 'POST /api/statsbot':[requireAuth(),async({body})=>{const input=(body??{}) as {question?:unknown};const question=typeof input.question==='string'?input.question.trim().slice(0,5000):'';if(question.length<3)return error('Enter a statistical question.',400);const result=await ai.generate({system:'You are StatsBot, a careful statistics learning assistant for university students. Explain concepts clearly and step by step. State assumptions. For calculations, show the formula and explain each term. Never invent datasets, results, p-values, confidence intervals, quotations, citations, journal articles or course requirements. If the user asks about a result that requires data they have not supplied, ask for the data. Distinguish explanation from evidence. Encourage verification against approved course materials. Do not claim to be an official university authority.',prompt:question,maxTokens:1400,temperature:0.25,thinkingMode:'FAST'});return json({answer:result.text});}]
 });
