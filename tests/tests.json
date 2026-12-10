@@ -1,0 +1,71 @@
+[
+  {
+    "name": "Subscribe to departmental updates with consent",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "newsletter form validation",
+      "explicit consent",
+      "newsletter API persistence",
+      "success feedback"
+    ],
+    "description": "Verifies a valid visitor subscription is accepted and produces a visible confirmation.",
+    "steps": [
+      "Open the public homepage and scroll to the newsletter section",
+      "Enter a valid email address",
+      "Select the consent checkbox",
+      "Submit the subscription form"
+    ],
+    "expected": "A success confirmation appears and the form resets after the subscription is saved."
+  },
+  {
+    "name": "Reject invalid newsletter submissions",
+    "viewport": "mobile",
+    "covers": [
+      "invalid email validation",
+      "consent guardrail",
+      "mobile newsletter form"
+    ],
+    "description": "Verifies invalid email addresses and missing consent cannot create a subscription.",
+    "steps": [
+      "Open the homepage on a mobile viewport and scroll to the newsletter section",
+      "Enter an invalid email address and submit",
+      "Enter a valid email address without selecting consent and submit"
+    ],
+    "expected": "The form displays validation feedback and does not show a subscription success message."
+  },
+  {
+    "name": "Navigate the responsive public website",
+    "viewport": "mobile",
+    "covers": [
+      "mobile navigation toggle",
+      "anchor navigation",
+      "responsive public homepage"
+    ],
+    "description": "Verifies the mobile navigation opens, navigates to a section and closes after selection.",
+    "steps": [
+      "Open the homepage on a mobile viewport",
+      "Open the navigation menu",
+      "Select Research"
+    ],
+    "expected": "The research section is brought into view and the mobile navigation closes."
+  },
+  {
+    "name": "Navigate public academic and community sections",
+    "viewport": "desktop",
+    "covers": [
+      "department information sections",
+      "research topic discovery",
+      "community navigation",
+      "alumni section"
+    ],
+    "description": "Verifies the main public information sections are reachable from the homepage.",
+    "steps": [
+      "Select Department from the main navigation",
+      "Navigate to Research",
+      "Navigate to Community",
+      "Navigate to Alumni"
+    ],
+    "expected": "Each selected section is reachable and the page remains navigable without authentication."
+  }
+]
