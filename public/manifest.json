@@ -1,0 +1,10 @@
+{
+  "name": "STATSPHERE — Department of Statistics, UNICROSS",
+  "short_name": "STATSPHERE",
+  "description": "The digital home of the Department of Statistics, University of Cross River State.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220"
+}
