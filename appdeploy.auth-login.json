@@ -1,0 +1,13 @@
+{
+  "headline": "Welcome to STATSPHERE",
+  "subtitle": "Sign in or create an account to access the Department of Statistics portal.",
+  "style": {
+    "mode": "light",
+    "accentColor": "#087F8C",
+    "backgroundColor": "#F3F6FA",
+    "panelColor": "#FFFFFF",
+    "textColor": "#0B1220",
+    "fontFamily": "DM Sans, sans-serif",
+    "borderRadius": 10
+  }
+}
